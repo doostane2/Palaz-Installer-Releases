@@ -1,0 +1,23 @@
+name: Publish signed Android APK
+on:
+  push:
+    branches: [main]
+    paths: ['packages/**', '.github/workflows/publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd packages
+          sha256sum -c SHA256SUMS.txt
+          gh release create v1.0.11 'Palaz-Installer.apk' SHA256SUMS.txt --repo "${GITHUB_REPOSITORY}" --target "${GITHUB_SHA}" --title 'پالاز موکت ابراهیمی – اپ نصابان 1.0.11' --notes 'اولین نسخه رسمی؛ نصب روی نسخه قبلی بدون حذف برنامه.' --latest
+          gh release view v1.0.11 --repo "${GITHUB_REPOSITORY}" --json tagName,isDraft,isPrerelease,assets,url
