@@ -19,5 +19,5 @@ jobs:
           set -euo pipefail
           cd packages
           sha256sum -c SHA256SUMS.txt
-          gh release create v1.0.11 'Palaz-Installer.apk' SHA256SUMS.txt --repo "${GITHUB_REPOSITORY}" --target "${GITHUB_SHA}" --title 'پالاز موکت ابراهیمی – اپ نصابان 1.0.11' --notes 'اولین نسخه رسمی؛ نصب روی نسخه قبلی بدون حذف برنامه.' --latest
-          gh release view v1.0.11 --repo "${GITHUB_REPOSITORY}" --json tagName,isDraft,isPrerelease,assets,url
+          gh release create v1.0.12 'Palaz-Installer.apk' SHA256SUMS.txt --repo "${GITHUB_REPOSITORY}" --target "${GITHUB_SHA}" --title 'پالاز موکت ابراهیمی – اپ نصابان 1.0.12' --notes 'چرخه یکپارچه اندازه‌گیری و نصب، برنامه کاری، هزینه نصب و اطلاعیه فروشگاه؛ نصب روی نسخه قبلی بدون حذف برنامه.' --latest
+          gh release view v1.0.12 --repo "${GITHUB_REPOSITORY}" --json tagName,isDraft,isPrerelease,assets,url
